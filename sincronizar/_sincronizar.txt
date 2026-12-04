@@ -4,3 +4,9 @@
 Proyectos/ryoku-personalizacion https://github.com/safloresmo/ryoku-personalizacion.git
 Proyectos/kaku-extension https://github.com/safloresmo/kaku-extension.git
 Proyectos/yo https://github.com/safloresmo/yo.git
+Proyectos/homelab https://github.com/safloresmo/homelab.git
+Proyectos/homelab-page https://github.com/safloresmo/Homelab-Page.git
+Proyectos/MC https://github.com/safloresmo/MC.git
+Proyectos/orbi https://github.com/safloresmo/orbi.git
+Proyectos/portafolio https://github.com/safloresmo/portafolio.git
+Proyectos/tachibana-api https://github.com/safloresmo/tachibana-api.git
