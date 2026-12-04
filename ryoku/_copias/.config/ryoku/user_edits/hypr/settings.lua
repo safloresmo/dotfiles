@@ -3,7 +3,6 @@
 -- after Ryoku's defaults and before your user.lua, which still wins.
 
 hl.config({
-  general = { layout = "scrolling" },
   dwindle = { smart_resizing = false },
   decoration = { inactive_opacity = 0.85 },
   input = { kb_layout = "us", kb_variant = "", kb_options = "", touchpad = { clickfinger_behavior = true } },

@@ -39,7 +39,7 @@
       "hoverIconOnBorder": true,
       "inactiveBorder": "#313a4d",
       "inactiveOpacity": 0.85,
-      "layout": "scrolling",
+      "layout": "dwindle",
       "noFocusFallback": false,
       "resizeCorner": 0,
       "resizeOnBorder": true,

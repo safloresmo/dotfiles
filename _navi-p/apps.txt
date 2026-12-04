@@ -18,6 +18,7 @@ opencode
 reglas-ia
 animacion
 ryoku
+hyprland
 uso-ia
 # no: zen
 # no: cursor

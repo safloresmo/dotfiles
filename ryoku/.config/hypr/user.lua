@@ -29,3 +29,11 @@ hl.config({ misc = { render_unfocused_fps = 60 } })
 hl.config({ input = { kb_options = "enie:code230" } })
 hl.bind("ALT + N", hl.dsp.send_shortcut({ mods = "", key = "code:230" }))
 hl.bind("ALT + SHIFT + N", hl.dsp.send_shortcut({ mods = "SHIFT", key = "code:230" }))
+
+-- Ajustes de un solo equipo (~/.config/hypr/equipo.lua, de la carpeta _<equipo> de
+-- los dotfiles). Se busca antes de cargarlo porque Hyprland marca como error de
+-- configuración incluso un require protegido de un archivo que no existe.
+if package.searchpath("equipo", package.path) then
+  local ok, err = pcall(require, "equipo")
+  if not ok then print("equipo.lua: " .. tostring(err)) end
+end
