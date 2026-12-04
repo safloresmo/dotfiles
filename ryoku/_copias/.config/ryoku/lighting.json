@@ -1,6 +1,15 @@
 {
   "enabled": true,
   "devices": {
+    "Corsair Dark Core RGB Pro SE (Wired)#0884FD9D78646ED2": {
+      "name": "Corsair Dark Core RGB Pro SE (Wired)",
+      "managed": false,
+      "mode": "",
+      "source": "accent",
+      "brightness": -1,
+      "speed": -1,
+      "restore": "Direct"
+    },
     "Gigabyte GeForce RTX 5060 Ti Gaming OC": {
       "name": "Gigabyte GeForce RTX 5060 Ti Gaming OC",
       "managed": true,

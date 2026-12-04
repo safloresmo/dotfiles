@@ -39,7 +39,7 @@
       "hoverIconOnBorder": true,
       "inactiveBorder": "#313a4d",
       "inactiveOpacity": 0.85,
-      "layout": "dwindle",
+      "layout": "scrolling",
       "noFocusFallback": false,
       "resizeCorner": 0,
       "resizeOnBorder": true,
@@ -397,7 +397,7 @@
       },
       "settingsWindow": {
         "height": 0.5,
-        "mode": "full",
+        "mode": "custom",
         "width": 0.5
       }
     }

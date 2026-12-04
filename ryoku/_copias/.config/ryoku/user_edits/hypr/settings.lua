@@ -3,6 +3,7 @@
 -- after Ryoku's defaults and before your user.lua, which still wins.
 
 hl.config({
+  general = { layout = "scrolling" },
   dwindle = { smart_resizing = false },
   decoration = { inactive_opacity = 0.85 },
   input = { kb_layout = "us", kb_variant = "", kb_options = "", touchpad = { clickfinger_behavior = true } },
@@ -38,6 +39,8 @@ hl.animation({ leaf = "windows", enabled = true, speed = 3.2, bezier = "ryokuSet
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 7.0, bezier = "easeOutQuint" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 7.0, bezier = "easeOutQuint" })
 
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "easeOutQuint", style = "fade" })
+
 hl.env("BROWSER", "helium-browser")
 
 hl.window_rule({ name = "ryoku-tame-maximize-on-open", match = { class = ".*" }, suppress_event = "maximize" })
@@ -53,7 +56,7 @@ end
 
 do
   local ok, err = pcall(function()
-    hl.plugin.load("/usr/lib/hyprland/plugins/hyprglass.so")
+    hl.plugin.load("/home/sfm/.local/lib/hyprland/plugins/hyprglass.so")
     if ryoku_plugin_loaded("hyprglass") then
       hl.config({ plugin = { hyprglass = { enabled = 1, default_preset = "clear", blur_strength = 2.0, glass_opacity = 1.0, tint_color = 0x8899aa22, brightness = 1.0, default_theme = "dark" } } })
     end
@@ -66,6 +69,8 @@ end
 hl.on("hyprland.start", function()
   hl.exec_cmd("ryoku-wm-hyprland plugins sync >/dev/null 2>&1")
 end)
+
+hl.config({ input = { follow_mouse = 1 } })
 
 
 hl.on("hyprland.start", function()

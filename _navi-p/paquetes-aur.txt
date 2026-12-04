@@ -1,0 +1,17 @@
+1password
+1password-cli
+apple_cursor
+catppuccin-cursors-mocha
+equicord-installer-bin
+localsend-bin
+millennium
+millennium-x86
+nvibrant-bin
+pam-fprint-grosshack
+phinger-cursors
+t3code-bin
+ttf-fraunces-variable
+varlock-bin
+visual-studio-code-bin
+voxtype-bin
+yay-bin
