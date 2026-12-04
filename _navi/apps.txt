@@ -23,4 +23,6 @@ grok
 cursor
 tuber
 backplane
+lyricsplus
 tachibana-api
+yo

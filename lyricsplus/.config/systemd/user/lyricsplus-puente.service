@@ -1,0 +1,9 @@
+[Unit]
+Description=Manda la canción que suena al mod LyricsPlus de Minecraft
+
+[Service]
+ExecStart=%h/.local/bin/lyricsplus-puente
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

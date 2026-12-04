@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# LyricsPlus (mod de Minecraft) solo detecta la música por su cuenta en Windows;
+# en Linux espera que alguien le mande la canción a 127.0.0.1:8974. Esto le
+# manda cada segundo lo que suena según MPRIS (playerctl).
+set -u
+base=${LYRICSPLUS_URL:-http://127.0.0.1:8974}
+sep=$'\x1f'
+formato="{{status}}$sep{{title}}$sep{{artist}}$sep{{album}}$sep{{mpris:length}}$sep{{position}}$sep{{mpris:artUrl}}"
+
+# El reproductor que esté sonando o, si ninguno, el primero que haya.
+reproductor() {
+    local p primero=
+    while read -r p; do
+        [[ -z $primero ]] && primero=$p
+        [[ $(playerctl -p "$p" status 2> /dev/null) == Playing ]] && { echo "$p"; return; }
+    done < <(playerctl -l 2> /dev/null)
+    echo "$primero"
+}
+
+while sleep 1; do
+    # Sin el juego abierto nadie escucha: no hay nada que mandar.
+    curl -sf -m 1 "$base/status" > /dev/null || continue
+    p=$(reproductor)
+    [[ -n $p ]] || continue
+    IFS=$sep read -r estado titulo artista album duracion posicion portada \
+        < <(playerctl -p "$p" metadata --format "$formato" 2> /dev/null) || continue
+    [[ -n $titulo ]] || continue
+    # El mod descarga la portada por HTTP: una ruta file:// no le sirve.
+    [[ $portada == http* ]] || portada=
+    jq -nc --arg s "$estado" --arg t "$titulo" --arg a "$artista" --arg al "$album" \
+        --arg d "$duracion" --arg pos "$posicion" --arg art "$portada" \
+        '{title: $t, artist: $a, album: $al,
+          durationMs: ((($d | tonumber?) // 0) / 1000 | floor),
+          positionMs: ((($pos | tonumber?) // 0) / 1000 | floor),
+          isPlaying: ($s == "Playing"), artUrl: $art}' |
+        curl -sf -m 1 -H 'Content-Type: application/json' --data-binary @- "$base/update" > /dev/null
+done

@@ -1,0 +1,2 @@
+# arranca con la sesión: el enlace apunta a la unidad de ~, no al repo
+.config/systemd/user/default.target.wants/lyricsplus-puente.service .config/systemd/user/lyricsplus-puente.service

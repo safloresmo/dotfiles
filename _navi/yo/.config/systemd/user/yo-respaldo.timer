@@ -1,0 +1,9 @@
+[Unit]
+Description=Respaldo semanal de la base de datos de mi página de tableros (yo)
+
+[Timer]
+OnCalendar=Sun 12:10
+Persistent=true
+
+[Install]
+WantedBy=timers.target
